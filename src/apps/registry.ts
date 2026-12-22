@@ -51,7 +51,7 @@ export const APPS: Record<AppId, App> = {
     label: "Contact",
     title: "Nouveau message",
     icon: "/img/icons/contact.png",
-    rect: { x: 170, y: 40, width: 400, height: 340 },
+    rect: { x: 170, y: 24, width: 400, height: 390 },
     resizable: true,
     Content: Mail,
   },

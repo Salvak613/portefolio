@@ -48,6 +48,15 @@ src/
 - **Animations réduites** : si le système le demande, il n'y a pas de démarrage à l'arrivée et le décor reste fixe.
 - **CV** : « Imprimer / PDF » (ou Ctrl+P) n'imprime que le CV, sur une page A4.
 
+## Formulaire de contact
+
+La fenêtre « Nouveau message » envoie par [Netlify Forms](https://docs.netlify.com/manage/forms/setup/). Il n'y a ni serveur ni clé, mais deux réglages à faire une fois dans Netlify :
+
+1. **Forms → Enable form detection**, puis redéployer le site.
+2. **Forms → Submission notifications → Add notification**, pour recevoir chaque message par e-mail.
+
+Les champs sont déclarés dans un formulaire caché de [index.html](index.html) : si on en ajoute un dans [src/apps/Mail.tsx](src/apps/Mail.tsx), il faut l'ajouter là aussi. L'envoi ne fonctionne que sur le site hébergé par Netlify, pas en local.
+
 ## Crédits
 
 - Décor de la chambre : Evan Barron ([ArtStation](https://evanbarron64.artstation.com/))
