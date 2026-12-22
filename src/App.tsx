@@ -1,21 +1,10 @@
-import "./App.css";
-import NavBar from "./Components/NavBar.tsx";
-import { WindowProvider } from "./Context/WindowContext";
-import { DraggableProvider } from "./Context/DraggableContext";
+import Computer from "./Components/Computer.tsx";
+import Desktop from "./Components/Desktop.tsx";
 
-function App() {
+export default function App() {
   return (
-    <WindowProvider>
-      <DraggableProvider>
-        <img className="monitor" src="/stock img/screen9.png" />
-        <div className="screen-container">
-          <div className="screen-content">
-            <NavBar />
-          </div>
-        </div>
-      </DraggableProvider>
-    </WindowProvider>
+    <Computer>
+      <Desktop />
+    </Computer>
   );
 }
-
-export default App;
