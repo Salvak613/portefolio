@@ -1,0 +1,86 @@
+.document {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #000000;
+  user-select: text;
+}
+
+.document h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.document h2 {
+  margin: 14px 0 6px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid #000080;
+  color: #000080;
+  font-size: 14px;
+}
+
+.document h3 {
+  margin: 8px 0 0;
+  font-size: 12px;
+}
+
+.document p {
+  margin: 2px 0;
+}
+
+.document ul {
+  margin: 4px 0;
+  padding-left: 18px;
+}
+
+.document section {
+  break-inside: avoid;
+}
+
+.job {
+  font-size: 14px;
+}
+
+.period {
+  font-style: italic;
+  color: #404040;
+}
+
+/* Le CV imprimé tient sur une page A4. */
+@page {
+  size: A4;
+  margin: 11mm 14mm;
+}
+
+@media print {
+  .document {
+    font-size: 9pt;
+    line-height: 1.3;
+  }
+
+  .document h1 {
+    font-size: 18pt;
+  }
+
+  .document h2 {
+    margin: 8px 0 4px;
+    font-size: 11pt;
+  }
+
+  .document h3 {
+    margin-top: 5px;
+    font-size: 9.5pt;
+  }
+
+  .document ul {
+    margin: 2px 0;
+  }
+
+  .job {
+    font-size: 11pt;
+  }
+
+  .document a[href^="http"]::after {
+    content: " (" attr(href) ")";
+  }
+}

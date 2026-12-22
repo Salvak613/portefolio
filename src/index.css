@@ -1,4 +1,15 @@
-/* La chambre (décor de fond) */
+@font-face {
+  font-family: "MS Sans 95";
+  src: url("./assets/fonts/ms_sans_serif.woff2") format("woff2");
+  font-weight: normal;
+}
+
+@font-face {
+  font-family: "MS Sans 95";
+  src: url("./assets/fonts/ms_sans_serif_bold.woff2") format("woff2");
+  font-weight: bold;
+}
+
 html,
 body {
   margin: 0;
@@ -11,10 +22,41 @@ body {
 body {
   overflow: hidden;
   image-rendering: pixelated;
-  background-image: url("/img/scene/room.webp");
-  background-position: center;
-  background-size: cover;
-  backdrop-filter: blur(2px);
+  background: #0b0613;
+}
+
+/* Les boutons et les champs reprennent la police du système autour d'eux */
+button,
+input,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+button:not(:disabled) {
+  cursor: default;
+}
+
+/* Impression : uniquement le CV */
+.print-only {
+  display: none;
+}
+
+@media print {
+  html,
+  body {
+    height: auto;
+    overflow: visible;
+    background: none;
+  }
+
+  #root > :not(.print-only) {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block;
+  }
 }
 
 /* Barres de défilement façon Windows 95 */

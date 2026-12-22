@@ -1,6 +1,6 @@
 # Portfolio — un PC Windows 95 dans une chambre des années 90
 
-Portfolio de Jules Clauwaert, 100 % front : un faux bureau Windows 95 avec menu Start, fenêtres déplaçables et fonds d'écran.
+Portfolio de Jules Clauwaert, 100 % front : un faux ordinateur Windows 95 avec son démarrage, son menu Démarrer, ses logiciels (explorateur de projets, WordPad, messagerie, visionneuse, lecteur CD) et ses sons.
 
 React · TypeScript · Vite · CSS Modules
 
@@ -18,12 +18,12 @@ npm run lint
 
 ## Mettre à jour le contenu
 
-| Pour changer…                                          | Fichier                                    |
-| ------------------------------------------------------ | ------------------------------------------ |
-| Contact, passions, photos, icônes du bureau, fonds     | [src/data/profile.ts](src/data/profile.ts) |
-| Le CV                                                  | [src/data/cv.ts](src/data/cv.ts)           |
-| Les projets                                            | [src/data/projects.ts](src/data/projects.ts) |
-| La position et la taille des fenêtres, le menu Start   | [src/Components/windows/index.ts](src/Components/windows/index.ts) |
+| Pour changer…                                               | Fichier                                      |
+| ----------------------------------------------------------- | -------------------------------------------- |
+| Contact, passions (pistes du CD), photos, raccourcis, fonds | [src/data/profile.ts](src/data/profile.ts)   |
+| Le CV                                                       | [src/data/cv.ts](src/data/cv.ts)             |
+| Les projets                                                 | [src/data/projects.ts](src/data/projects.ts) |
+| Le titre, la position et la taille des fenêtres             | [src/apps/registry.ts](src/apps/registry.ts) |
 
 Les images vont dans `public/img/`, les vidéos dans `public/video/`.
 Tout ce qui est placé dans `public/` est publié avec le site.
@@ -32,17 +32,25 @@ Tout ce qui est placé dans `public/` est publié avec le site.
 
 ```
 src/
-  data/          le contenu
-  hooks/         taille de l'écran
-  Components/
-    Computer     moniteur, effet cathodique, mise à l'échelle
-    Desktop      fenêtres ouvertes et fond d'écran
-    Window       fenêtre générique (déplacement, fermeture)
-    Taskbar      menu Start, fonds d'écran, horloge
-    windows/     le contenu de chaque fenêtre
+  App.tsx      marche / arrêt de l'ordinateur
+  data/        le contenu
+  scene/       chambre, moniteur, effet cathodique, mise à l'échelle
+  os/          démarrage, bureau, fenêtres, barre des tâches, arrêt
+  apps/        le contenu de chaque fenêtre
+  sound.ts     sons (démarrage, arrêt, ding)
+  assets/      polices et sons
 ```
+
+## Bon à savoir
+
+- **Sons** : le haut-parleur de la barre des tâches règle le volume. Le niveau maximal se change avec `MAX_GAIN` dans [src/sound.ts](src/sound.ts). Les navigateurs bloquent le son tant que le visiteur n'a ni cliqué ni appuyé sur une touche.
+- **Démarrage** : il joue une fois par visite. Pour le revoir : éteindre puis rallumer avec le bouton du moniteur, ou Démarrer → Arrêter… → Redémarrer.
+- **Animations réduites** : si le système le demande, il n'y a pas de démarrage à l'arrivée et le décor reste fixe.
+- **CV** : « Imprimer / PDF » (ou Ctrl+P) n'imprime que le CV, sur une page A4.
 
 ## Crédits
 
 - Décor de la chambre : Evan Barron ([ArtStation](https://evanbarron64.artstation.com/))
-- Icône du bouton Start : [Icons8](https://icons8.com)
+- Icône du bouton Démarrer : [Icons8](https://icons8.com)
+- Sons « The Microsoft Sound » (composé par Brian Eno), « Chimes » et « Ding » : © Microsoft, fichiers issus d'[Internet Archive](https://archive.org/details/record-assets)
+- Police « MS Sans Serif » redessinée : [98.css](https://github.com/jdan/98.css), licence MIT ([texte](src/assets/fonts/LICENSE-98css.txt))

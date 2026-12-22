@@ -1,0 +1,75 @@
+.desktop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-size: cover;
+}
+
+/* Tout l'écran sauf la barre des tâches */
+.workspace {
+  position: relative;
+  z-index: 0;
+  flex: 1;
+  min-height: 0;
+}
+
+.contextMenu {
+  composes: raised from "./win95.module.css";
+  position: absolute;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  width: 170px;
+  padding: 3px;
+}
+
+.contextMenu button {
+  padding: 4px 12px;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: default;
+}
+
+.contextMenu button:hover,
+.contextMenu button:focus-visible {
+  background: #000080;
+  color: #ffffff;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 20000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.shutdown {
+  max-width: 90%;
+  padding: 3px 3px 12px;
+  text-align: center;
+}
+
+.shutdown p {
+  margin: 0;
+  padding: 10px 16px;
+}
+
+.shutdown .shutdownTitle {
+  padding: 3px 4px;
+  background: #000080;
+  color: #ffffff;
+  font-weight: bold;
+  text-align: left;
+}
+
+.shutdown div {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+}

@@ -1,0 +1,27 @@
+.viewer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: #808080;
+}
+
+.frame img {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  object-fit: contain;
+  image-rendering: auto;
+}
+
+.controls {
+  justify-content: center;
+}

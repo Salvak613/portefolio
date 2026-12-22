@@ -1,0 +1,116 @@
+.room {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Même cadrage que "background-size: cover", pour que les lumières restent en place. */
+.art {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: max(100vw, 177.78vh);
+  height: max(100vh, 56.25vw);
+}
+
+.art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.art i {
+  position: absolute;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.neon {
+  left: 65.5%;
+  top: 29%;
+  width: 14%;
+  height: 24%;
+  background: radial-gradient(closest-side, rgba(255, 170, 20, 0.45), transparent);
+  animation: neon 7s linear infinite;
+}
+
+.tv {
+  left: 17.4%;
+  top: 41.6%;
+  width: 10.7%;
+  height: 15%;
+  background: rgba(190, 210, 255, 0.28);
+  animation: tv 1.7s steps(1) infinite;
+}
+
+.lamp {
+  left: 62.5%;
+  top: 48%;
+  width: 11%;
+  height: 16%;
+  background: radial-gradient(closest-side, rgba(255, 190, 90, 0.3), transparent);
+  animation: breathe 5s ease-in-out infinite;
+}
+
+.lava {
+  left: -2.5%;
+  top: 50%;
+  width: 9%;
+  height: 16%;
+  background: radial-gradient(closest-side, rgba(200, 80, 255, 0.45), transparent);
+  animation: breathe 6s ease-in-out infinite reverse;
+}
+
+@keyframes neon {
+  0%,
+  100%,
+  43%,
+  46%,
+  48% {
+    opacity: 1;
+  }
+  44%,
+  47% {
+    opacity: 0.15;
+  }
+  70% {
+    opacity: 0.75;
+  }
+}
+
+@keyframes tv {
+  0% {
+    opacity: 0.4;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  35% {
+    opacity: 0.2;
+  }
+  60% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.1;
+  }
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (max-width: 950px) {
+  .room {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art i {
+    animation: none;
+  }
+}

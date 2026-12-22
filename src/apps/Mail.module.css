@@ -1,0 +1,23 @@
+.fields {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 4px 6px;
+  padding: 2px 4px 6px;
+}
+
+.body {
+  flex: 1;
+  min-height: 60px;
+  resize: none;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 4px 4px;
+}

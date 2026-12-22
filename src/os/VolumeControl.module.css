@@ -1,0 +1,77 @@
+/* Le bouton reste un élément de la zone de notification */
+.control {
+  display: contents;
+}
+
+.popup {
+  composes: raised from "./win95.module.css";
+  position: absolute;
+  right: 2px;
+  bottom: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 64px;
+  padding: 7px 4px;
+}
+
+.popup label {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.popup input[type="checkbox"] {
+  margin: 0;
+}
+
+/* Curseur vertical : la glissière est dessinée en fond */
+.slider {
+  appearance: none;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 22px;
+  height: 80px;
+  margin: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 9px,
+    #808080 9px 10px,
+    #000000 10px 12px,
+    #ffffff 12px 13px,
+    transparent 13px
+  );
+}
+
+.slider:focus-visible {
+  outline: 1px dotted #000000;
+}
+
+.slider::-webkit-slider-runnable-track {
+  width: 22px;
+  height: 100%;
+}
+
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 11px;
+  background: #c0c0c0;
+  box-shadow:
+    inset -1px -1px #0a0a0a,
+    inset 1px 1px #ffffff,
+    inset -2px -2px #808080;
+}
+
+.slider::-moz-range-thumb {
+  width: 22px;
+  height: 11px;
+  border: 0;
+  border-radius: 0;
+  background: #c0c0c0;
+  box-shadow:
+    inset -1px -1px #0a0a0a,
+    inset 1px 1px #ffffff,
+    inset -2px -2px #808080;
+}

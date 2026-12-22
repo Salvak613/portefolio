@@ -1,15 +1,21 @@
 export const profile = {
-  before: "Actuellement en formation de ",
-  highlight: "développeur web (front & back end)",
+  before: "Développeur web en alternance chez STJL Loisirs, en formation de ",
+  highlight: "concepteur développeur d'applications (CDA)",
   after:
-    ", je suis à la recherche d'une alternance dès septembre 2025 afin de consolider mes compétences techniques et contribuer à des projets concrets en entreprise.",
+    ". J'y crée des sites vitrines et je développe TeeCoach.fr, de la conception à la mise en ligne.",
 };
 
 export const education = [
   {
-    title: "Dev Web Front/Back-end",
+    title: "Concepteur Développeur d'Applications (CDA)",
+    school: "Simplon",
+    period: "10/2025 - 04/2027",
+    details: ["Formation en cours, en alternance chez STJL Loisirs"],
+  },
+  {
+    title: "Développeur Web et Web Mobile (DWWM)",
     school: "Wild Code School, Lille",
-    period: "03/2025 - En cours",
+    period: "03/2025 - 08/2025",
     details: [
       "Formation intensive axée sur les technologies web (HTML, CSS, JavaScript, React, Node.js, Git, API REST...)",
       "Réalisation de projets en équipe en méthodologie agile (SCRUM)",
@@ -18,8 +24,9 @@ export const education = [
 ];
 
 export const skills: { label?: string; value: string }[] = [
-  { label: "Technologies", value: "HTML / CSS / JavaScript / Node.js / React" },
-  { label: "Outils", value: "Git / GitHub / API REST / SQL" },
+  { label: "Technologies", value: "HTML / CSS / JavaScript / React / Node.js / Express / MySQL" },
+  { label: "Outils", value: "Git / GitHub / API REST / SQL / Stripe" },
+  { label: "IA", value: "Développement assisté par agent (Claude Code)" },
   { label: "Méthodologie", value: "Agile (SCRUM)" },
   { label: "Langues", value: "Anglais courant" },
   { label: "Logiciels", value: "Montage son et vidéo" },
@@ -28,6 +35,17 @@ export const skills: { label?: string; value: string }[] = [
 ];
 
 export const experiences = [
+  {
+    role: "DÉVELOPPEUR WEB (ALTERNANCE)",
+    company: "STJL LOISIRS",
+    period: "10/2025 - En cours",
+    tasks: [
+      "Conception et développement de sites vitrines",
+      "TeeCoach.fr, plateforme de réservation de cours de golf : 120 utilisateurs",
+      "React, Express, MySQL : réservation en temps réel, paiement Stripe, messagerie, tableau de bord coach",
+      "Espace administrateur : statistiques, validation et abonnements des coachs, support",
+    ],
+  },
   {
     role: "OPÉRATEUR POLYVALENT",
     company: "MS GAME (EVA Lille)",

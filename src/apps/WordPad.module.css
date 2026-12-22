@@ -1,0 +1,27 @@
+.font {
+  margin-left: auto;
+  padding: 0 4px;
+  color: #404040;
+}
+
+.ruler {
+  flex: none;
+  height: 10px;
+  margin-bottom: 2px;
+  background:
+    repeating-linear-gradient(90deg, #000000 0 1px, transparent 1px 48px) 12px 2px / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg, #808080 0 1px, transparent 1px 8px) 12px 4px / 100% 2px no-repeat,
+    #ffffff;
+}
+
+.desk {
+  flex: 1;
+  min-height: 0;
+  padding: 2px;
+  overflow: auto;
+  background: #ffffff;
+}
+
+.page {
+  padding: 16px 24px 24px;
+}

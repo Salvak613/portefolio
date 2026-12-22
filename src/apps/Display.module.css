@@ -1,0 +1,57 @@
+.display {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 8px;
+}
+
+.monitor {
+  composes: raised from "../os/win95.module.css";
+  align-self: center;
+  flex: none;
+  padding: 10px 10px 16px;
+  border-radius: 4px;
+}
+
+.screen {
+  width: 150px;
+  height: 108px;
+  background-color: #208c71;
+  background-size: cover;
+}
+
+.caption {
+  margin: 10px 0 4px;
+}
+
+.list {
+  flex: 1;
+  min-height: 40px;
+  margin: 0;
+  padding: 3px;
+  overflow: auto;
+  background: #ffffff;
+  list-style: none;
+}
+
+.list button {
+  width: 100%;
+  padding: 2px 4px;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: default;
+}
+
+.list button[aria-pressed="true"] {
+  background: #000080;
+  color: #ffffff;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 8px;
+}

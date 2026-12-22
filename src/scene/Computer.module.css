@@ -1,0 +1,172 @@
+.scene {
+  position: fixed;
+  inset: 0;
+}
+
+.monitor {
+  position: absolute;
+  max-width: none;
+}
+
+.power {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.power:hover,
+.power:focus-visible {
+  box-shadow: 0 0 10px 2px rgba(255, 220, 150, 0.55);
+}
+
+/* Témoin lumineux quand l'ordinateur est allumé */
+.lit::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -12px;
+  translate: 0 -50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #5cff6a;
+  box-shadow: 0 0 6px 2px rgba(92, 255, 106, 0.7);
+}
+
+.screen {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  overflow: hidden;
+  background: #000000;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Allumage du tube cathodique : un trait qui s'ouvre */
+.powerOn {
+  height: 100%;
+  animation: power-on 0.45s ease-out both;
+}
+
+.content {
+  position: relative;
+  height: 100%;
+  background-color: #208c71;
+  /* Garde les fenêtres (z-index) sous les effets du tube. */
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Rafraîchissement du tube : une bande à peine visible qui descend lentement */
+.content::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 30%;
+  z-index: 10000;
+  background: linear-gradient(transparent, rgba(255, 255, 255, 0.035), transparent);
+  translate: 0 -100%;
+  pointer-events: none;
+  animation: refresh 10s linear infinite;
+}
+
+.os {
+  width: 100%;
+  height: 100%;
+  zoom: 1.25;
+  overflow: hidden;
+  color: #000000;
+  font-family: "MS Sans 95", "Microsoft Sans Serif", Tahoma, sans-serif;
+  font-size: 11px;
+  line-height: normal;
+}
+
+.off {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: radial-gradient(circle, #14181a, #020303);
+  cursor: pointer;
+}
+
+/* Lignes de balayage et vignettage du tube cathodique, fixes pour ne pas fatiguer les yeux */
+.screen::before,
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.screen::before {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.05),
+    rgba(0, 0, 0, 0.05) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.screen::after {
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.04) 40%, rgba(0, 0, 0, 0.22));
+}
+
+@keyframes power-on {
+  0% {
+    scale: 1 0.004;
+    filter: brightness(1.8);
+  }
+  55% {
+    scale: 1 0.02;
+    filter: brightness(1.5);
+  }
+  100% {
+    scale: 1 1;
+    filter: none;
+  }
+}
+
+@keyframes refresh {
+  to {
+    translate: 0 400%;
+  }
+}
+
+@media (max-width: 950px) {
+  /* Sur téléphone, l'écran occupe toute la page (et l'image du moniteur l'élargirait). */
+  .monitor,
+  .power {
+    display: none;
+  }
+
+  .screen {
+    top: 0;
+    left: 0;
+    translate: none;
+    width: 100%;
+    height: 100dvh;
+  }
+
+  .os {
+    zoom: 1.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .powerOn {
+    animation: none;
+  }
+
+  .content::after {
+    display: none;
+  }
+}

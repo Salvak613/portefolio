@@ -1,0 +1,71 @@
+.window {
+  composes: raised from "./win95.module.css";
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-width: 100%;
+  max-height: 100%;
+  padding: 3px;
+}
+
+.window[hidden] {
+  display: none;
+}
+
+.fullScreen {
+  inset: 0;
+}
+
+.titleBar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 2px;
+  background: #000080;
+  color: #ffffff;
+  font-weight: bold;
+  user-select: none;
+  touch-action: none;
+}
+
+.titleBar img {
+  width: 16px;
+  height: 16px;
+  margin-right: 3px;
+}
+
+.inactive {
+  background: #808080;
+  color: #c0c0c0;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.control {
+  composes: button from "./win95.module.css";
+  min-width: 0;
+  width: 16px;
+  height: 14px;
+  padding: 0;
+  color: #000000;
+}
+
+.close {
+  margin-left: 2px;
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: 1px;
+}
