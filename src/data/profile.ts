@@ -1,10 +1,19 @@
+/** 30 août 1993 (en JavaScript, les mois commencent à 0). */
+const BIRTH_DATE = new Date(1993, 7, 30);
+
+/** L'âge est calculé à chaque visite, pour que le site ne vieillisse jamais. */
+function currentAge(today = new Date()) {
+  const birthday = new Date(today.getFullYear(), BIRTH_DATE.getMonth(), BIRTH_DATE.getDate());
+  return today.getFullYear() - BIRTH_DATE.getFullYear() - (today < birthday ? 1 : 0);
+}
+
 export const contact = {
   firstName: "Jules",
   lastName: "Clauwaert",
   job: "Développeur web (front & back end)",
   city: "Lille",
   email: "jules.clauwaert@gmail.com",
-  age: "31 ans",
+  age: `${currentAge()} ans`,
   linkedin: "https://linkedin.com/in/jules-clauwaert",
   github: "https://github.com/Salvak613",
 };
